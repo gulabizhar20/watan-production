@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080809"><title>Watan Admin</title>
+<link rel="icon" type="image/png" href="assets/watan-favicon.jpg">
+<link rel="stylesheet" href="style.css"></head>
+<body class="admin-body"><header class="header"><a class="logo" href="index.html" aria-label="Watan Production"><img src="assets/watan-logo.png" alt="Watan Production"></a><a class="admin-link" href="index.html">ویب‌سایټ ته ستنېدل ↗</a></header>
+<main class="admin-main">
+<section id="setupNotice" class="notice" hidden><h2>لومړی د Supabase تنظیم بشپړ کړئ</h2><p>په config.js کې د پروژې URL او anon/publishable key ولیکئ، بیا د README لارښود تعقیب کړئ. تر تنظیم مخکې د اډمین ننوتل کار نه کوي.</p></section>
+<section id="loginPanel" class="login-card"><span class="kicker">خوندي لاسرسی</span><h1>د اډمین ننوتل</h1><p class="muted">یوازې هغه کسان ننوتلای شي چې د وطن د ټیم لخوا ورته ایډمیني ورکول شوې وي!</p><form id="loginForm"><label>ایمیل<input id="email" type="email" autocomplete="username" required placeholder="name@example.com"></label><label>پاسورډ<input id="password" type="password" autocomplete="current-password" required></label><button class="gold full">ننوتل</button></form><p id="loginMessage" class="message"></p></section>
+<section id="dashboard" hidden>
+<div class="dash-top"><div><span class="kicker">د مدیریت مرکز</span><h1>د فلمونو مدیریت</h1><p id="signedIn" class="muted"></p></div><button id="logout" class="outline">وتل</button></div>
+<div class="stats"><div><b id="totalFilms">۰</b><span>ټول ثبت شوي</span></div><div><b id="publishedFilms">۰</b><span>خپر شوي</span></div><div><b id="seriesCount">۰</b><span>سریالونه</span></div></div>
+<div class="admin-columns">
+<section class="panel"><div class="section-head"><h2 id="formTitle">نوی فلم اضافه کړئ</h2><button id="resetForm" class="text-button">پاکول</button></div>
+<form id="filmForm">
+<input type="hidden" id="filmId">
+<label>د فلم/سریال نوم *<input id="title" required maxlength="120" placeholder="د فلم نوم"></label>
+<div class="two"><label>ډول<select id="type"><option value="film">فلم</option><option value="series">سریال</option></select></label><label>د خپرېدو کال<input id="year" type="number" min="1888" max="2100" placeholder="۲۰۲۶"></label></div>
+<div class="two"><label>ژانر<input id="genre" placeholder="ډرامه، اکشن..."></label><label>درجه‌بندي<input id="rating" placeholder="۸.۵"></label></div>
+<label>د فلم د خپرېدو حالت<select id="releaseStatus"><option value="released">خپور شوی</option><option value="coming_soon">ژر راځي...</option></select></label>
+<label>د فلم لنډه کیسه<textarea id="story" rows="4" placeholder="د فلم په اړه معلومات..."></textarea></label>
+<label>د پوسټر انځور URL<input id="posterUrl" type="url" placeholder="https://..."></label>
+<label>یا د موبایل څخه پوسټر پورته کړئ<input id="posterFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>د ټرېلر لینک (YouTube)<input id="trailerUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+<label>د همدې فلم ځانګړی ټیلیګرام لینک *<input id="telegramUrl" type="url" placeholder="https://t.me/..."></label>
+<label class="check"><input id="featured" type="checkbox"> په سر کې د ځانګړي فلم په توګه ښکاره شي</label>
+<label class="check"><input id="published" type="checkbox" checked> کارت یې په عامه ویب‌سایټ کې ښکاره شي</label>
+<p class="muted">د «ژر راځي...» لپاره هم دا خانه نښه پرېږدئ، څو پوسټر یې په وېب‌سایټ کې ښکاره شي.</p>
+<button class="gold full" id="saveButton">فلم خوندي کړئ</button><p id="formMessage" class="message"></p>
+</form></section>
+<section class="panel"><div class="section-head"><h2>ثبت شوي فلمونه</h2><button id="refresh" class="text-button">تازه کول ↻</button></div><input id="adminSearch" class="search-input" placeholder="په فلمونو کې لټون..."><div id="adminList" class="admin-list"><p class="muted">د فلمونو د راوړلو لپاره ننوتل وکړئ.</p></div></section>
+</div>
+<section class="panel team-panel"><div class="section-head"><h2>د ټیم اډمینان</h2></div><p>د همکارانو د خوندي بلنې او واکونو د ټاکلو لارښود په README کې دی. د Supabase Service Role Key هېڅکله په دې ویب‌سایټ کې مه ږدئ.</p><a class="text-link" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase Dashboard پرانیزئ ↗</a></section>
+</section>
+</main><div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script>
+</body></html>
