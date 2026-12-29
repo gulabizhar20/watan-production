@@ -17,7 +17,17 @@ const genreAliases={
 'انیمېشن':['انیمېشن','Animation','animation'],
 'مستند':['مستند','Documentary','documentary']
 };
-function genreMatches(value,selected){return (genreAliases[selected]||[selected]).some(x=>String(value||'').trim().toLowerCase()===x.toLowerCase())}
+function genreMatches(value,selected){
+  const filmGenres=String(value||'')
+    .split(/[،,؛;|]/)
+    .map(x=>x.trim().toLowerCase())
+    .filter(Boolean);
+
+  const selectedGenres=(genreAliases[selected]||[selected])
+    .map(x=>String(x).trim().toLowerCase());
+
+  return filmGenres.some(x=>selectedGenres.includes(x));
+}
 
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
 function safeUrl(s){try{const u=new URL(s);return ['https:'].includes(u.protocol)?u.href:'#'}catch{return '#'}}
