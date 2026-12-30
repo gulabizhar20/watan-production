@@ -1450,3 +1450,56 @@ textarea:focus-visible,
     font-size: 10px;
   }
 }
+
+
+/* =========================================
+   HERO BUTTONS AND CLICKABLE STORY
+========================================= */
+
+.hero-copy {
+  width: 85%;
+}
+
+.hero-copy p {
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-actions > * {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .hero-copy {
+    width: 88%;
+  }
+
+  .hero-actions {
+    gap: 6px;
+  }
+
+  .hero-actions > * {
+    font-size: 10px;
+    padding: 6px 9px;
+    min-height: 32px;
+  }
+
+  .hero-copy p {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
