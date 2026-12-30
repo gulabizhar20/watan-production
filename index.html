@@ -1,66 +1,342 @@
 <!doctype html>
 <html lang="ps" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080809"><title>Watan Production | وطن پروډکشن </title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080809">
+<title>Watan Production | وطن پروډکشن</title>
 
 <link rel="icon" type="image/png" href="assets/watan-favicon.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header class="header"><a class="logo" href="#" aria-label="Watan Production"><img src="assets/watan-logo.png" alt="Watan Production"></a>
-<nav><a class="active" href="#home">کورپاڼه</a><a href="#films">فلمونه</a><a href="#series">سریالونه</a><a href="#about">زموږ په اړه</a></nav>
-<div class="head-right"><input id="search" placeholder="فلم ولټوئ..."></div></header>
+
+<header class="header">
+<a class="logo" href="#" aria-label="Watan Production">
+<img src="assets/watan-logo.png" alt="Watan Production">
+</a>
+
+<nav>
+<a class="active" href="#home">کورپاڼه</a>
+<a href="#films">فلمونه</a>
+<a href="#series">سریالونه</a>
+<a href="#about">زموږ په اړه</a>
+</nav>
+
+<div class="head-right">
+<input id="search" placeholder="فلم ولټوئ...">
+</div>
+</header>
+
 <main id="home">
-<section class="hero"><div class="hero-bg" id="heroBg"></div><div class="hero-shade"></div><div class="hero-copy"><span class="kicker">د وطن ځانګړی انتخاب</span><div id="heroYear">WATAN FEATURE</div><h1 id="heroTitle">د پښتو سینما نړۍ</h1><p id="heroStory">د نړۍ کیسې په روانه پښتو ژبه.</p><div class="hero-actions"><button id="heroInfo" class="gold">د فلم په اړه</button><a id="heroTelegram" class="outline" href="#" target="_blank" rel="noopener">همدا اوس یې وګورئ ↗</a></div></div></section>
-<section class="genrebar"><b>د ژانر له مخې</b><div id="genres">
-<button class="genre active" data-genre="ټول"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/></svg></span>ټول</button>
-<button class="genre" data-genre="اکشن"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m4 4 16 16M7 3l14 14M3 7l4-4m10 14 4-4M3 21l6-6"/></svg></span>اکشن</button>
-<button class="genre" data-genre="کامیډي"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.3 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span>کامیډي</button>
-<button class="genre" data-genre="ډرامه"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 5h18v11H3zM7 20l5-4 5 4M8 9h.01M16 9h.01M8 13s1.5 2 4 0 4 0 4 0"/></svg></span>ډرامه</button>
-<button class="genre" data-genre="رومانتيک"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8.8 2.3Z"/></svg></span>رومانتيک</button>
-<button class="genre" data-genre="وحشت"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M5 20V10a7 7 0 0 1 14 0v10l-3-2-4 2-4-2-3 2Z"/><path d="M9 10h.01M15 10h.01"/></svg></span>وحشت</button>
-<button class="genre" data-genre="تریلر"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.5"/><path d="M3 4v3m0-3h3m15 0h-3m3 0v3M3 20v-3m0 3h3m15 0h-3m3 0v-3"/></svg></span>تریلر</button>
-<button class="genre" data-genre="ماجراجویي"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span>ماجراجویي</button>
-<button class="genre" data-genre="علمي تخیلي"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"/><path d="M5 5c3-2 9 1 13 6s2 8 1 8"/></svg></span>علمي تخیلي</button>
-<button class="genre" data-genre="فانتزي"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="m4 20 12-12M14 4l1-2 1 2 2 1-2 1-1 2-1-2-2-1 2-1ZM19 14l.7-1.3L21 12l-1.3-.7L19 10l-.7 1.3L17 12l1.3.7L19 14Z"/></svg></span>فانتزي</button>
-<button class="genre" data-genre="تاریخي"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 9h18L12 4 3 9ZM5 10v8m4-8v8m6-8v8m4-8v8M3 21h18M2 18h20"/></svg></span>تاریخي</button>
-<button class="genre" data-genre="جنایي"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 11a2 2 0 0 0-2 2c0 3-1 5-2 7m4-12a5 5 0 0 0-5 5c0 2-.3 4-1 6m6-11a7 7 0 0 1 7 7c0 2-.3 4-1 6M12 7a7 7 0 0 0-7 7m7-10a10 10 0 0 1 10 10"/></svg></span>جنایي</button>
-<button class="genre" data-genre="انیمېشن"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 8h18v13H3zM3 8l2-5 5 2-2 5m2-5 5 2-2 5m2-5 5 2-2 5"/></svg></span>انیمېشن</button>
-<button class="genre" data-genre="مستند"><span class="genre-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg></span>مستند</button>
-</div></section>
-<section class="section" id="films"><div class="section-head"><div><span class="kicker">د لیدونکو خوښې</span><h2>فلمونه</h2></div><span id="filmCount" class="muted"></span></div><div id="filmGrid" class="grid"><p class="muted">فلمونه د Database څخه پورته کېږي...</p></div></section>
-<section class="section" id="series"><div class="section-head"><div><span class="kicker">پرله‌پسې کیسې</span><h2>سریالونه</h2></div></div><div id="seriesGrid" class="grid"></div></section>
-<section class="about section" id="about">
-<span class="kicker">WATAN PRODUCTION</span>
-<h2>زموږ په اړه</h2>
-<p>وطن پروډکشن د پښتو ژبې او دوبلې په برخه کې یوه فعاله څانګه ده چې د ۲۰۲۵ کال له پیل راهیسې تر نن ورځې پورې خپل فعالیت ته دوام ورکوي. زموږ موخه د پښتو ژبې بډاینه ،وده، او پرمختګ دی! موږ غواړو چې د نړۍ  کیسې؛ په غوره کیفیت تر خپلو وطنوالو ورسوو.
-وطن پروډکشن تراوسه په لسګونه بالېوؤډ او هالېوؤډ فلمونه پښتو ژبې ته دوبله کړي دي!
-د وطن پروډکشن اداره د عمومي مشر ښاغلی بیان خوستي ،او د راس د غړي او تکړه ډیزاینر ګلاب اظهار تر سرپرستۍ لاندې پښتو ژبې ته په غوره او معیاري ژباړه کې فلمونه دوبله کوي،
-وطن پروډکشن اوسمهال د هیواد په سطحه یو له مشهورو پروډکشنونو څخه شمېرل کیږي، چې دوبله شوي آثار یې د هیواد او نړۍ په ګوټ ګوټ کې لکهونه او میلیونونه مینوال او لیدونکي لري.</p>
-<h3 class="about-tagline">معیار، کیفیت او هنر — یوځای</h3>
-<div class="social-links">
-  <h3>له موږ سره اړیکه ونیسئ</h3>
-  <p>موږ په ټولنیزو رسنیو کې تعقیب کړئ</p>
-  <div class="social-buttons">
-    <a class="social-button whatsapp" href="https://wa.me/93706649664" target="_blank" rel="noopener noreferrer" aria-label="له Watan Production سره په WhatsApp اړیکه ونیسئ">
-      <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .14 5.36.14 11.94c0 2.1.55 4.15 1.6 5.95L.05 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.5-8.41ZM12.08 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.72.98.99-3.63-.24-.37a9.85 9.85 0 1 1 8.36 4.6Zm5.41-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg></span><span>WhatsApp</span>
-    </a>
-    <a class="social-button telegram" href="https://t.me/Watan_Production" target="_blank" rel="noopener noreferrer" aria-label="د Watan Production ټیلیګرام چینل">
-      <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M23.95 4.57 20.34 21.6c-.27 1.2-.98 1.5-1.98.94l-5.48-4.04-2.64 2.54c-.29.29-.53.53-1.09.53l.39-5.58L19.7 6.9c.43-.39-.09-.61-.67-.22L7.5 13.94 2.1 12.25c-1.17-.37-1.19-1.17.25-1.74L22.5 2.88c.97-.36 1.82.24 1.45 1.69Z"/></svg></span><span>Telegram</span>
-    </a>
-    <a class="social-button facebook" href="https://www.facebook.com/profile.php?id=61591578551527" target="_blank" rel="noopener noreferrer" aria-label="د Watan Production فېسبوک پاڼه">
-      <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.4c0-3.03 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.28h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07Z"/></svg></span><span>Facebook</span>
-    </a>
-    <a class="social-button youtube" href="https://youtube.com/@gulabizhar?si=X2jRQXnkXsN-dctt" target="_blank" rel="noopener noreferrer" aria-label="د Watan Production یوټیوب چینل">
-      <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.51 3.55 12 3.55 12 3.55s-7.51 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.87.51 9.38.51 9.38.51s7.51 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8ZM9.55 15.58V8.42L15.82 12l-6.27 3.58Z"/></svg></span><span>YouTube</span>
-    </a>
-  </div>
+
+<!-- ځانګړی فلم -->
+<section class="hero">
+
+<div class="hero-bg" id="heroBg"></div>
+<div class="hero-shade"></div>
+
+<div class="hero-copy">
+
+<span class="kicker">د وطن ځانګړی انتخاب</span>
+
+<div id="heroYear">WATAN FEATURE</div>
+
+<span id="heroRelease" class="release-badge" hidden></span>
+
+<h1 id="heroTitle">د پښتو سینما نړۍ</h1>
+
+<p id="heroStory" class="hero-story">
+د نړۍ کیسې په روانه پښتو ژبه.
+</p>
+
+<div class="hero-actions">
+
+<button id="heroInfo" class="gold">
+نور ولولئ...
+</button>
+
+<a id="heroTelegram" class="outline" href="#" target="_blank" rel="noopener">
+همدا اوس یې وګورئ ↗
+</a>
+
+</div>
+
 </div>
 </section>
+
+<!-- ژانرونه -->
+<section class="genrebar">
+
+<b>د ژانر له مخې</b>
+
+<div id="genres">
+
+<button class="genre active" data-genre="ټول">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/>
+<path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>
+</svg>
+</span>ټول
+</button>
+
+<button class="genre" data-genre="اکشن">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="m4 4 16 16M7 3l14 14M3 7l4-4m10 14 4-4M3 21l6-6"/>
+</svg>
+</span>اکشن
+</button>
+
+<button class="genre" data-genre="کامیډي">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<path d="M8 14s1.3 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+</svg>
+</span>کامیډي
+</button>
+
+<button class="genre" data-genre="ډرامه">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="M3 5h18v11H3zM7 20l5-4 5 4M8 9h.01M16 9h.01M8 13s1.5 2 4 0 4 0 4 0"/>
+</svg>
+</span>ډرامه
+</button>
+
+<button class="genre" data-genre="رومانتيک">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="M20.8 8.8c0 5.2-8.8 10-8.8 10S3.2 14 3.2 8.8A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8.8 2.3Z"/>
+</svg>
+</span>رومانتيک
+</button>
+
+<button class="genre" data-genre="وحشت">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="M5 20V10a7 7 0 0 1 14 0v10l-3-2-4 2-4-2-3 2Z"/>
+<path d="M9 10h.01M15 10h.01"/>
+</svg>
+</span>وحشت
+</button>
+
+<button class="genre" data-genre="تریلر">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6Z"/>
+<circle cx="12" cy="12" r="2.5"/>
+<path d="M3 4v3m0-3h3m15 0h-3m3 0v3M3 20v-3m0 3h3m15 0h-3m3 0v-3"/>
+</svg>
+</span>تریلر
+</button>
+
+<button class="genre" data-genre="ماجراجویي">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>
+</svg>
+</span>ماجراجویي
+</button>
+
+<button class="genre" data-genre="علمي تخیلي">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<circle cx="12" cy="12" r="2"/>
+<ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"/>
+<path d="M5 5c3-2 9 1 13 6s2 8 1 8"/>
+</svg>
+</span>علمي تخیلي
+</button>
+
+<button class="genre" data-genre="فانتزي">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="m4 20 12-12M14 4l1-2 1 2 2 1-2 1-1 2-1-2-2-1 2-1ZM19 14l.7-1.3L21 12l-1.3-.7L19 10l-.7 1.3L17 12l1.3.7L19 14Z"/>
+</svg>
+</span>فانتزي
+</button>
+
+<button class="genre" data-genre="تاریخي">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="M3 9h18L12 4 3 9ZM5 10v8m4-8v8m6-8v8m4-8v8M3 21h18M2 18h20"/>
+</svg>
+</span>تاریخي
+</button>
+
+<button class="genre" data-genre="جنایي">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="M12 11a2 2 0 0 0-2 2c0 3-1 5-2 7m4-12a5 5 0 0 0-5 5c0 2-.3 4-1 6m6-11a7 7 0 0 1 7 7c0 2-.3 4-1 6M12 7a7 7 0 0 0-7 7m7-10a10 10 0 0 1 10 10"/>
+</svg>
+</span>جنایي
+</button>
+
+<button class="genre" data-genre="انیمېشن">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<path d="M3 8h18v13H3zM3 8l2-5 5 2-2 5m2-5 5 2-2 5m2-5 5 2-2 5"/>
+</svg>
+</span>انیمېشن
+</button>
+
+<button class="genre" data-genre="مستند">
+<span class="genre-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/>
+</svg>
+</span>مستند
+</button>
+
+</div>
+</section>
+
+<!-- فلمونه -->
+<section class="section" id="films">
+
+<div class="section-head">
+<div>
+<span class="kicker">د لیدونکو خوښې</span>
+<h2>فلمونه</h2>
+</div>
+<span id="filmCount" class="muted"></span>
+</div>
+
+<div id="filmGrid" class="grid">
+<p class="muted">فلمونه د Database څخه پورته کېږي...</p>
+</div>
+
+</section>
+
+<!-- سریالونه -->
+<section class="section" id="series">
+
+<div class="section-head">
+<div>
+<span class="kicker">پرله‌پسې کیسې</span>
+<h2>سریالونه</h2>
+</div>
+</div>
+
+<div id="seriesGrid" class="grid"></div>
+
+</section>
+
+<!-- زموږ په اړه -->
+<section class="about section" id="about">
+
+<span class="kicker">WATAN PRODUCTION</span>
+
+<h2>زموږ په اړه</h2>
+
+<p>
+وطن پروډکشن د پښتو ژبې او دوبلې په برخه کې یوه فعاله څانګه ده چې د ۲۰۲۵ کال له پیل راهیسې تر نن ورځې پورې خپل فعالیت ته دوام ورکوي. زموږ موخه د پښتو ژبې بډاینه ،وده، او پرمختګ دی! موږ غواړو چې د نړۍ کیسې؛ په غوره کیفیت تر خپلو وطنوالو ورسوو.
+وطن پروډکشن تراوسه په لسګونه بالېوؤډ او هالېوؤډ فلمونه پښتو ژبې ته دوبله کړي دي!
+د وطن پروډکشن اداره د عمومي مشر ښاغلی بیان خوستي ،او د راس د غړي او تکړه ډیزاینر ګلاب اظهار تر سرپرستۍ لاندې پښتو ژبې ته په غوره او معیاري ژباړه کې فلمونه دوبله کوي،
+وطن پروډکشن اوسمهال د هیواد په سطحه یو له مشهورو پروډکشنونو څخه شمېرل کیږي، چې دوبله شوي آثار یې د هیواد او نړۍ په ګوټ ګوټ کې لکهونه او میلیونونه مینوال او لیدونکي لري.
+</p>
+
+<h3 class="about-tagline">معیار، کیفیت او هنر — یوځای</h3>
+
+<div class="social-links">
+
+<h3>له موږ سره اړیکه ونیسئ</h3>
+<p>موږ په ټولنیزو رسنیو کې تعقیب کړئ</p>
+
+<div class="social-buttons">
+
+<a class="social-button whatsapp" href="https://wa.me/93706649664" target="_blank" rel="noopener noreferrer" aria-label="له Watan Production سره په WhatsApp اړیکه ونیسئ">
+<span class="social-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+<path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5.14 5.36 11.94c0 2.1.55 4.15 1.6 5.95L.05 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.5-8.41ZM12.08 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.72.98.99-3.63-.24-.37a9.85 9.85 0 1 1 8.36 4.6Zm5.41-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+</svg>
+</span>
+<span>WhatsApp</span>
+</a>
+
+<a class="social-button telegram" href="https://t.me/Watan_Production" target="_blank" rel="noopener noreferrer" aria-label="د Watan Production ټیلیګرام چینل">
+<span class="social-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+<path d="M23.95 4.57 20.34 21.6c-.27 1.2-.98 1.5-1.98.94l-5.48-4.04-2.64 2.54c-.29.29-.53.53-1.09.53l.39-5.58L19.7 6.9c.43-.39-.09-.61-.67-.22L7.5 13.94 2.1 12.25c-1.17-.37-1.19-1.17.25-1.74L22.5 2.88c.97-.36 1.82.24 1.45 1.69Z"/>
+</svg>
+</span>
+<span>Telegram</span>
+</a>
+
+<a class="social-button facebook" href="https://www.facebook.com/profile.php?id=61591578551527" target="_blank" rel="noopener noreferrer" aria-label="د Watan Production فېسبوک پاڼه">
+<span class="social-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+<path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.4c0-3.03 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.28h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07Z"/>
+</svg>
+</span>
+<span>Facebook</span>
+</a>
+
+<a class="social-button youtube" href="https://youtube.com/@gulabizhar?si=X2jRQXnkXsN-dctt" target="_blank" rel="noopener noreferrer" aria-label="د Watan Production یوټیوب چینل">
+<span class="social-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+<path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.51 3.55 12 3.55 12 3.55s-7.51 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.87.51 9.38.51 9.38.51s7.51 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8ZM9.55 15.58V8.42L15.82 12l-6.27 3.58Z"/>
+</svg>
+</span>
+<span>YouTube</span>
+</a>
+
+</div>
+</div>
+</section>
+
 </main>
-<footer><img class="footer-logo" src="assets/watan-logo.png" alt="Watan Production"><span>© <span id="year"></span> ټول حقوق خوندي دي.</span><a href="admin.html">د اډمین ننوتل</a></footer>
-<div class="modal" id="detailModal" aria-hidden="true"><div class="modal-box"><button class="close" id="closeModal">×</button><img id="detailPoster" alt=""><div class="modal-content"><span class="kicker" id="detailType">فلم</span><h2 id="detailTitle"></h2><span id="detailRelease" class="release-badge detail-release" hidden></span><div class="meta" id="detailMeta"></div><p id="detailStory"></p><div id="trailerWrap" class="trailer"></div><div class="modal-actions"><a id="detailTelegram" class="gold" target="_blank" rel="noopener">په ټیلیګرام کې یې وګورئ ↗</a></div></div></div></div>
+
+<footer>
+<img class="footer-logo" src="assets/watan-logo.png" alt="Watan Production">
+<span>© <span id="year"></span> ټول حقوق خوندي دي.</span>
+<a href="admin.html">د اډمین ننوتل</a>
+</footer>
+
+<!-- د فلم بشپړ معلومات -->
+<div class="modal" id="detailModal" aria-hidden="true">
+
+<div class="modal-box">
+
+<button class="close" id="closeModal">×</button>
+
+<img id="detailPoster" alt="">
+
+<div class="modal-content">
+
+<span class="kicker" id="detailType">فلم</span>
+
+<h2 id="detailTitle"></h2>
+
+<span id="detailRelease" class="release-badge detail-release" hidden></span>
+
+<div class="meta" id="detailMeta"></div>
+
+<p id="detailStory"></p>
+
+<div id="trailerWrap" class="trailer"></div>
+
+<div class="modal-actions">
+<a id="detailTelegram" class="gold" target="_blank" rel="noopener">
+په ټیلیګرام کې یې وګورئ ↗
+</a>
+</div>
+
+</div>
+</div>
+</div>
+
 <div id="toast" class="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="public.js"></script>
-</body></html>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="public.js"></script>
+
+</body>
+</html>
