@@ -1655,3 +1655,33 @@ textarea:focus-visible,
 
 }
 
+/* WATAN FINAL HERO FIX */
+@media screen and (max-width: 600px) {
+
+  /* د مینو او هیرو ترمنځ فاصله */
+  .header + .hero {
+    margin-top: 8px !important;
+  }
+
+  /* د انځور روښانتیا */
+  .hero-bg {
+    filter: brightness(1.4) !important;
+    background-position: top center !important;
+    background-size: 100% auto !important;
+  }
+
+  /* د تور سیوري کمول */
+  .hero-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(8,8,9,0.02) 0%,
+      rgba(8,8,9,0.08) 65%,
+      rgba(8,8,9,0.20) 100%
+    ) !important;
+  }
+
+  .hero-copy {
+    position: relative !important;
+    z-index: 3 !important;
+  }
+}
