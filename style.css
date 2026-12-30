@@ -1250,3 +1250,27 @@ textarea:focus-visible,
     min-height: 460px;
   }
 }
+
+/* Mobile Navigation Fix */
+@media (max-width: 600px) {
+  .header nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    overflow: visible !important;
+    justify-content: stretch;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .header nav a {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    padding: 9px 4px;
+    font-size: 13px;
+  }
+}
