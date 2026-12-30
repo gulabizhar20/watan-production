@@ -1250,3 +1250,22 @@ textarea:focus-visible,
     min-height: 460px;
   }
 }
+@media (max-width: 600px) {
+  .header nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    justify-content: center;
+  }
+
+  .header nav a {
+    flex: 0 0 auto;
+  }
+
+  .social-icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+  }
+}
