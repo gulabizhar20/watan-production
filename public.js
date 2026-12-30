@@ -22,7 +22,7 @@ const genreAliases = {
   'رومانتيک': ['رومانتيک', 'Romance', 'romance', 'Romantic'],
   'وحشت': ['وحشت', 'Horror', 'horror'],
   'تریلر': ['تریلر', 'Thriller', 'thriller'],
-  'ماجراجویي': ['ماجراجویي', 'ماجراجویي', 'Adventure', 'adventure'],
+  'ماجراجویي': ['ماجراجویي', 'Adventure', 'adventure'],
   'علمي تخیلي': ['علمي تخیلي', 'Science Fiction', 'Sci-Fi', 'sci-fi', 'science fiction'],
   'فانتزي': ['فانتزي', 'Fantasy', 'fantasy'],
   'تاریخي': ['تاریخي', 'Historical', 'history', 'historical'],
@@ -45,6 +45,8 @@ function genreMatches(value, selected) {
 
 function toast(message) {
   const el = $('toast');
+  if (!el) return;
+
   el.textContent = message;
   el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), 2600);
@@ -80,7 +82,6 @@ function ytEmbed(url) {
 
 /* =====================================================
    FILM CARDS
-   عمومي پوسټر په عادي لېست کې ښکاره کېږي
 ===================================================== */
 
 function card(f) {
@@ -133,7 +134,6 @@ function card(f) {
 
 /* =====================================================
    FILM LISTS AND SEARCH
-   ځانګړی فلم هم په عادي لېست کې ساتل کېږي
 ===================================================== */
 
 function render() {
@@ -172,7 +172,6 @@ function render() {
 
 /* =====================================================
    FILM DETAILS
-   په دې برخه کې عمومي پوسټر کارېږي
 ===================================================== */
 
 function openDetail(f) {
@@ -270,14 +269,16 @@ $('year').textContent = new Date().getFullYear();
 ===================================================== */
 
 function showFeaturedFilm(films) {
+
+  // خپور شوی او ژر راتلونکی دواړه ځانګړي کېدای شي
   const featured = films.find(f =>
     f.featured === true &&
-    f.type === 'film' &&
-    (f.release_status || 'released') === 'released'
+    f.type === 'film'
   );
 
   if (!featured) {
     $('heroTitle').textContent = 'د پښتو سینما نړۍ';
+
     $('heroStory').textContent =
       'د نړۍ کیسې په روانه پښتو ژبه.';
 
@@ -288,22 +289,22 @@ function showFeaturedFilm(films) {
     $('heroInfo').style.display = 'none';
     $('heroTelegram').style.display = 'none';
 
+    $('heroStory').onclick = null;
+    $('heroStory').style.cursor = 'default';
+
     return;
   }
 
   $('heroTitle').textContent = featured.title || '';
 
+  // لنډه کیسه د CSS له لارې په دوو کرښو کې ښکاري
   $('heroStory').textContent =
-    featured.story || 'د دې فلم په اړه معلومات وګورئ.';
+    featured.story || 'د دې فلم په اړه بشپړ معلومات وګورئ...';
 
   $('heroYear').textContent =
     featured.year || 'WATAN FEATURE';
 
-  /*
-    ځانګړی افقي پوسټر په سر کې کارېږي.
-    که ځانګړی پوسټر نه وي، عمومي پوسټر د لنډمهاله بدیل په توګه کارېږي.
-  */
-
+  // ځانګړی افقي پوسټر
   const heroPoster = safeUrl(
     featured.hero_poster_url || featured.poster_url
   );
@@ -313,10 +314,27 @@ function showFeaturedFilm(films) {
       ? ''
       : `url("${heroPoster}")`;
 
-  $('heroInfo').textContent = 'نور ولولئ...';
+  // اصلي تڼۍ بېرته راوستل
+  $('heroInfo').textContent = 'د فلم په اړه';
   $('heroInfo').style.display = 'inline-flex';
 
+  // د فلم په اړه تڼۍ بشپړ معلومات پرانیزي
   $('heroInfo').onclick = () => openDetail(featured);
+
+  // د لنډې کیسې او ... په کلیک بشپړه لیکنه پرانیزي
+  $('heroStory').onclick = () => openDetail(featured);
+
+  $('heroStory').style.cursor = 'pointer';
+  $('heroStory').setAttribute('role', 'button');
+  $('heroStory').setAttribute('tabindex', '0');
+  $('heroStory').setAttribute('aria-label', 'د فلم بشپړه کیسه ولولئ');
+
+  $('heroStory').onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openDetail(featured);
+    }
+  };
 
   const telegram = safeUrl(featured.telegram_url);
 
