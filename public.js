@@ -1,242 +1,363 @@
-const cfg=window.WATAN_CONFIG||{};
-const configured=cfg.SUPABASE_URL?.startsWith('https://')&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_ANON_KEY.includes('PASTE_');
-const db=configured?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
 
-const $=id=>document.getElementById(id);
-let allFilms=[],genre='ټول';
+const cfg = window.WATAN_CONFIG || {};
 
-const genreAliases={
-'اکشن':['اکشن','Action','action'],
-'کامیډي':['کامیډي','Comedy','comedy'],
-'ډرامه':['ډرامه','Drama','drama'],
-'رومانتيک':['رومانتيک','Romance','romance','Romantic'],
-'وحشت':['وحشت','Horror','horror'],
-'تریلر':['تریلر','Thriller','thriller'],
-'ماجراجویي':['ماجراجویي','Adventure','adventure'],
-'علمي تخیلي':['علمي تخیلي','Science Fiction','Sci-Fi','sci-fi','science fiction'],
-'فانتزي':['فانتزي','Fantasy','fantasy'],
-'تاریخي':['تاریخي','Historical','history','historical'],
-'جنایي':['جنایي','Crime','crime'],
-'انیمېشن':['انیمېشن','Animation','animation'],
-'مستند':['مستند','Documentary','documentary']
+const configured =
+  cfg.SUPABASE_URL?.startsWith('https://') &&
+  cfg.SUPABASE_ANON_KEY &&
+  !cfg.SUPABASE_ANON_KEY.includes('PASTE_');
+
+const db = configured
+  ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
+  : null;
+
+const $ = id => document.getElementById(id);
+
+let allFilms = [];
+let genre = 'ټول';
+
+const genreAliases = {
+  'اکشن': ['اکشن', 'Action', 'action'],
+  'کامیډي': ['کامیډي', 'Comedy', 'comedy'],
+  'ډرامه': ['ډرامه', 'Drama', 'drama'],
+  'رومانتيک': ['رومانتيک', 'Romance', 'romance', 'Romantic'],
+  'وحشت': ['وحشت', 'Horror', 'horror'],
+  'تریلر': ['تریلر', 'Thriller', 'thriller'],
+  'ماجراجویي': ['ماجراجویي', 'ماجراجویي', 'Adventure', 'adventure'],
+  'علمي تخیلي': ['علمي تخیلي', 'Science Fiction', 'Sci-Fi', 'sci-fi', 'science fiction'],
+  'فانتزي': ['فانتزي', 'Fantasy', 'fantasy'],
+  'تاریخي': ['تاریخي', 'Historical', 'history', 'historical'],
+  'جنایي': ['جنایي', 'Crime', 'crime'],
+  'انیمېشن': ['انیمېشن', 'Animation', 'animation'],
+  'مستند': ['مستند', 'Documentary', 'documentary']
 };
 
-function genreMatches(value,selected){
- const filmGenres=String(value||'')
-  .split(/[،,؛;|]/)
-  .map(x=>x.trim().toLowerCase())
-  .filter(Boolean);
+function genreMatches(value, selected) {
+  const filmGenres = String(value || '')
+    .split(/[،,؛;|]/)
+    .map(x => x.trim().toLowerCase())
+    .filter(Boolean);
 
- const selectedGenres=(genreAliases[selected]||[selected])
-  .map(x=>String(x).trim().toLowerCase());
+  const selectedGenres = (genreAliases[selected] || [selected])
+    .map(x => String(x).trim().toLowerCase());
 
- return filmGenres.some(x=>selectedGenres.includes(x));
+  return filmGenres.some(x => selectedGenres.includes(x));
 }
 
-function toast(t){
- const el=$('toast');
- el.textContent=t;
- el.classList.add('show');
- setTimeout(()=>el.classList.remove('show'),2600);
+function toast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-function safeUrl(s){
- try{
-  const u=new URL(s);
-  return ['https:'].includes(u.protocol)?u.href:'#';
- }catch{return '#'}
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : '#';
+  } catch {
+    return '#';
+  }
 }
 
-function ytEmbed(url){
- try{
-  const u=new URL(url);
-  let id='';
+function ytEmbed(url) {
+  try {
+    const u = new URL(url);
+    let id = '';
 
-  if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);
-  else if(u.hostname.includes('youtube.com'))id=u.searchParams.get('v')||u.pathname.split('/').pop();
+    if (u.hostname.includes('youtu.be')) {
+      id = u.pathname.slice(1);
+    } else if (u.hostname.includes('youtube.com')) {
+      id = u.searchParams.get('v') || u.pathname.split('/').pop();
+    }
 
-  return id&&/^[\w-]{6,}$/.test(id)?`https://www.youtube-nocookie.com/embed/${id}`:'';
- }catch{return ''}
+    return id && /^[\w-]{6,}$/.test(id)
+      ? `https://www.youtube-nocookie.com/embed/${id}`
+      : '';
+  } catch {
+    return '';
+  }
 }
 
-// د عادي فلم کارت
-function card(f){
- const el=document.createElement('article');
- el.className='movie-card';
+/* =====================================================
+   FILM CARDS
+   عمومي پوسټر په عادي لېست کې ښکاره کېږي
+===================================================== */
 
- const img=document.createElement('img');
- img.src=f.poster_url||'';
- img.alt=f.title;
- img.loading='lazy';
+function card(f) {
+  const el = document.createElement('article');
+  el.className = 'movie-card';
+  el.tabIndex = 0;
 
- img.onerror=()=>{
-  img.style.background='#282522';
-  img.removeAttribute('src');
- };
+  const img = document.createElement('img');
+  img.src = safeUrl(f.poster_url);
+  img.alt = f.title || '';
+  img.loading = 'lazy';
 
- const badge=document.createElement('span');
- badge.className='release-badge';
+  img.onerror = () => {
+    img.style.background = '#282522';
+    img.removeAttribute('src');
+  };
 
- const coming=(f.release_status||'released')==='coming_soon';
- badge.textContent=coming?'ژر راځي...':'';
- if(!coming)badge.hidden=true;
+  const badge = document.createElement('span');
+  badge.className = 'release-badge';
 
- const h=document.createElement('h3');
- h.textContent=f.title;
+  const coming = (f.release_status || 'released') === 'coming_soon';
 
- const sm=document.createElement('small');
- sm.textContent=[f.year,f.genre,f.rating?'★ '+f.rating:''].filter(Boolean).join(' · ');
+  badge.textContent = coming ? 'ژر راځي...' : '';
 
- el.append(img,badge,h,sm);
- el.addEventListener('click',()=>openDetail(f));
+  if (!coming) badge.hidden = true;
 
- return el;
+  const h = document.createElement('h3');
+  h.textContent = f.title || '';
+
+  const sm = document.createElement('small');
+  sm.textContent = [
+    f.year,
+    f.genre,
+    f.rating ? '★ ' + f.rating : ''
+  ].filter(Boolean).join(' · ');
+
+  el.append(img, badge, h, sm);
+
+  el.addEventListener('click', () => openDetail(f));
+
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openDetail(f);
+    }
+  });
+
+  return el;
 }
 
-// عادي لېستونه؛ ځانګړی فلم پکې نه تکرارېږي
-function render(){
- const query=($('search').value||'').trim().toLocaleLowerCase();
+/* =====================================================
+   FILM LISTS AND SEARCH
+   ځانګړی فلم هم په عادي لېست کې ساتل کېږي
+===================================================== */
 
- const films=allFilms.filter(f=>
-  !f.featured&&
-  (genre==='ټول'||genreMatches(f.genre,genre))&&
-  String(f.title||'').toLocaleLowerCase().includes(query)
- );
+function render() {
+  const query = ($('search').value || '')
+    .trim()
+    .toLocaleLowerCase();
 
- const movieList=films.filter(f=>f.type==='film');
- const seriesList=films.filter(f=>f.type==='series');
+  const filteredFilms = allFilms.filter(f => {
+    const matchesGenre =
+      genre === 'ټول' || genreMatches(f.genre, genre);
 
- $('filmGrid').replaceChildren(...movieList.map(card));
- $('seriesGrid').replaceChildren(...seriesList.map(card));
+    const matchesSearch =
+      String(f.title || '').toLocaleLowerCase().includes(query);
 
- $('filmCount').textContent=`${movieList.length} فلمونه`;
+    return matchesGenre && matchesSearch;
+  });
 
- if(!movieList.length){
-  $('filmGrid').innerHTML='<p class="empty">تر اوسه فلمونه نه دي خپاره شوي.</p>';
- }
+  const movies = filteredFilms.filter(f => f.type === 'film');
+  const series = filteredFilms.filter(f => f.type === 'series');
 
- if(!seriesList.length){
-  $('seriesGrid').innerHTML='<p class="empty">تر اوسه سریالونه نه دي خپاره شوي.</p>';
- }
+  $('filmGrid').replaceChildren(...movies.map(card));
+  $('seriesGrid').replaceChildren(...series.map(card));
+
+  $('filmCount').textContent = `${movies.length} فلمونه`;
+
+  if (!movies.length) {
+    $('filmGrid').innerHTML =
+      '<p class="empty">تر اوسه فلمونه نه دي موندل شوي.</p>';
+  }
+
+  if (!series.length) {
+    $('seriesGrid').innerHTML =
+      '<p class="empty">تر اوسه سریالونه نه دي موندل شوي.</p>';
+  }
 }
 
-// د فلم معلومات
-function openDetail(f){
- $('detailPoster').src=f.poster_url||'';
- $('detailTitle').textContent=f.title;
- $('detailType').textContent=f.type==='series'?'سریال':'فلم';
+/* =====================================================
+   FILM DETAILS
+   په دې برخه کې عمومي پوسټر کارېږي
+===================================================== */
 
- const isComing=(f.release_status||'released')==='coming_soon';
+function openDetail(f) {
+  $('detailPoster').src = safeUrl(f.poster_url);
+  $('detailTitle').textContent = f.title || '';
 
- $('detailRelease').textContent=isComing?'ژر راځي...':'';
- $('detailRelease').hidden=!isComing;
+  $('detailType').textContent =
+    f.type === 'series' ? 'سریال' : 'فلم';
 
- $('detailMeta').textContent=[
-  f.year,f.genre,f.rating?'★ '+f.rating:''
- ].filter(Boolean).join(' · ');
+  const isComing =
+    (f.release_status || 'released') === 'coming_soon';
 
- $('detailStory').textContent=f.story||'د دې فلم په اړه معلومات ژر خپرېږي.';
+  $('detailRelease').textContent =
+    isComing ? 'ژر راځي...' : '';
 
- const telegram=safeUrl(f.telegram_url);
- $('detailTelegram').href=telegram;
- $('detailTelegram').style.display=telegram==='#'?'none':'inline-flex';
+  $('detailRelease').hidden = !isComing;
 
- const embed=ytEmbed(f.trailer_url||'');
+  $('detailMeta').textContent = [
+    f.year,
+    f.genre,
+    f.rating ? '★ ' + f.rating : ''
+  ].filter(Boolean).join(' · ');
 
- $('trailerWrap').innerHTML=embed
-  ?`<iframe src="${embed}" title="د فلم ټرېلر" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen></iframe>`
-  :'';
+  $('detailStory').textContent =
+    f.story || 'د دې فلم په اړه معلومات ژر خپرېږي.';
 
- $('detailModal').classList.add('open');
- $('detailModal').setAttribute('aria-hidden','false');
- document.body.style.overflow='hidden';
+  const telegram = safeUrl(f.telegram_url);
+
+  $('detailTelegram').href = telegram;
+  $('detailTelegram').style.display =
+    telegram === '#' ? 'none' : 'inline-flex';
+
+  const embed = ytEmbed(f.trailer_url || '');
+
+  $('trailerWrap').innerHTML = embed
+    ? `<iframe
+        src="${embed}"
+        title="د فلم ټرېلر"
+        loading="lazy"
+        allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share"
+        allowfullscreen></iframe>`
+    : '';
+
+  $('detailModal').classList.add('open');
+  $('detailModal').setAttribute('aria-hidden', 'false');
+
+  document.body.style.overflow = 'hidden';
 }
 
-$('closeModal').addEventListener('click',()=>{
- $('detailModal').classList.remove('open');
- $('detailModal').setAttribute('aria-hidden','true');
- $('trailerWrap').replaceChildren();
- document.body.style.overflow='';
+/* =====================================================
+   CLOSE FILM DETAILS
+===================================================== */
+
+$('closeModal').addEventListener('click', () => {
+  $('detailModal').classList.remove('open');
+  $('detailModal').setAttribute('aria-hidden', 'true');
+
+  $('trailerWrap').replaceChildren();
+
+  document.body.style.overflow = '';
 });
 
-$('detailModal').addEventListener('click',e=>{
- if(e.target===$('detailModal'))$('closeModal').click();
+$('detailModal').addEventListener('click', e => {
+  if (e.target === $('detailModal')) {
+    $('closeModal').click();
+  }
 });
 
-$('search').addEventListener('input',render);
+/* =====================================================
+   SEARCH AND GENRE FILTERS
+===================================================== */
 
-document.querySelectorAll('.genre').forEach(b=>{
- b.addEventListener('click',()=>{
-  document.querySelectorAll('.genre').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  genre=b.dataset.genre;
+$('search').addEventListener('input', render);
+
+document.querySelectorAll('.genre').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.genre').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    genre = button.dataset.genre;
+
+    render();
+  });
+});
+
+$('year').textContent = new Date().getFullYear();
+
+/* =====================================================
+   FEATURED FILM
+   hero_poster_url = ځانګړی افقي پوسټر
+   poster_url      = عمومي پوسټر
+===================================================== */
+
+function showFeaturedFilm(films) {
+  const featured = films.find(f =>
+    f.featured === true &&
+    f.type === 'film' &&
+    (f.release_status || 'released') === 'released'
+  );
+
+  if (!featured) {
+    $('heroTitle').textContent = 'د پښتو سینما نړۍ';
+    $('heroStory').textContent =
+      'د نړۍ کیسې په روانه پښتو ژبه.';
+
+    $('heroYear').textContent = 'WATAN PRODUCTION';
+
+    $('heroBg').style.backgroundImage = '';
+
+    $('heroInfo').style.display = 'none';
+    $('heroTelegram').style.display = 'none';
+
+    return;
+  }
+
+  $('heroTitle').textContent = featured.title || '';
+
+  $('heroStory').textContent =
+    featured.story || 'د دې فلم په اړه معلومات وګورئ.';
+
+  $('heroYear').textContent =
+    featured.year || 'WATAN FEATURE';
+
+  /*
+    ځانګړی افقي پوسټر په سر کې کارېږي.
+    که ځانګړی پوسټر نه وي، عمومي پوسټر د لنډمهاله بدیل په توګه کارېږي.
+  */
+
+  const heroPoster = safeUrl(
+    featured.hero_poster_url || featured.poster_url
+  );
+
+  $('heroBg').style.backgroundImage =
+    heroPoster === '#'
+      ? ''
+      : `url("${heroPoster}")`;
+
+  $('heroInfo').textContent = 'نور ولولئ...';
+  $('heroInfo').style.display = 'inline-flex';
+
+  $('heroInfo').onclick = () => openDetail(featured);
+
+  const telegram = safeUrl(featured.telegram_url);
+
+  $('heroTelegram').href = telegram;
+
+  $('heroTelegram').style.display =
+    telegram === '#' ? 'none' : 'inline-flex';
+}
+
+/* =====================================================
+   LOAD DATABASE
+===================================================== */
+
+async function load() {
+  if (!db) {
+    $('filmGrid').innerHTML =
+      '<p class="empty">د فلمونو د ښکاره کولو لپاره د ویب‌سایټ تنظیم ته اړتیا ده. د README لارښود وګورئ.</p>';
+
+    return;
+  }
+
+  const { data, error } = await db
+    .from('films')
+    .select('*')
+    .eq('published', true)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('filmGrid').textContent =
+      'د معلوماتو په ترلاسه کولو کې ستونزه. د Database تنظیم وګورئ.';
+
+    console.error(error);
+
+    return;
+  }
+
+  allFilms = data || [];
+
   render();
- });
-});
 
-$('year').textContent=new Date().getFullYear();
-
-// د ځانګړي فلم ښکاره کول
-function showFeatured(f){
- $('heroTitle').textContent=f.title;
- $('heroStory').textContent=f.story||'';
- $('heroYear').textContent=f.year||'WATAN FEATURE';
-
- const coming=(f.release_status||'released')==='coming_soon';
-
- // د ژر راتلونکي فلم نښه
- let badge=$('heroRelease');
-
- if(!badge){
-  badge=document.createElement('span');
-  badge.id='heroRelease';
-  badge.className='release-badge';
-  $('heroInfo').prepend(badge);
- }
-
- badge.textContent=coming?'ژر راځي...':'';
- badge.hidden=!coming;
-
- // ځانګړی پوسټر یوازې په سر کې
- const heroPoster=safeUrl(f.hero_poster_url);
-
- $('heroBg').style.backgroundImage=heroPoster==='#'
-  ?'linear-gradient(90deg,#080809ed,#08080980 55%,#08080915)'
-  :`linear-gradient(90deg,#080809ed,#08080980 55%,#08080915),url("${heroPoster}")`;
-
- $('heroInfo').onclick=()=>openDetail(f);
-
- const telegram=safeUrl(f.telegram_url);
- $('heroTelegram').href=telegram;
- $('heroTelegram').style.display=telegram==='#'?'none':'inline-flex';
-}
-
-async function load(){
- if(!db){
-  $('filmGrid').innerHTML='<p class="empty">د فلمونو د ښکاره کولو لپاره د ویب‌سایټ تنظیم ته اړتیا ده. د README لارښود وګورئ.</p>';
-  return;
- }
-
- const {data,error}=await db.from('films')
-  .select('*')
-  .eq('published',true)
-  .order('created_at',{ascending:false});
-
- if(error){
-  $('filmGrid').textContent='د معلوماتو په ترلاسه کولو کې ستونزه. د Database تنظیم وګورئ.';
-  return;
- }
-
- allFilms=data||[];
-
- render();
-
- // یوازې ټاکل شوی ځانګړی فلم؛ د ژر راځي فلم هم اجازه لري
- const featured=allFilms.find(x=>x.featured);
-
- if(featured){
-  showFeatured(featured);
- }
+  showFeaturedFilm(allFilms);
 }
 
 load();
