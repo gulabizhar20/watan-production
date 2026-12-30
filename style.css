@@ -1843,3 +1843,29 @@ textarea:focus-visible,
     font-size: 11px !important;
   }
 }
+
+/* WATAN HERO TEXT POSITION */
+@media (max-width: 600px) {
+
+  .hero-copy {
+    bottom: 55px !important;
+    padding: 12px 18px !important;
+    width: 100% !important;
+  }
+
+  .hero-copy .kicker {
+    margin-bottom: 2px !important;
+  }
+
+  .hero-copy h1 {
+    margin: 3px 0 !important;
+  }
+
+  .hero-copy p {
+    margin: 4px 0 !important;
+  }
+
+  .hero-actions {
+    margin-top: 7px !important;
+  }
+}
