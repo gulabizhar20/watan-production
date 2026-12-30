@@ -1251,26 +1251,78 @@ textarea:focus-visible,
   }
 }
 
-/* Mobile Navigation Fix */
+
+/* WATAN - Mobile Header Layout */
 @media (max-width: 600px) {
-  .header nav {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  .header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "logo search"
+      "nav nav";
+    align-items: center;
+    height: auto;
+    min-height: 0;
+    padding: 12px 4%;
+    gap: 12px 10px;
+  }
+
+  .header .logo {
+    grid-area: logo;
+    min-width: 0;
+  }
+
+  .header .logo img {
+    width: 100px;
+    max-height: 48px;
+  }
+
+  .header .head-right {
+    grid-area: search;
     width: 100%;
     min-width: 0;
+    margin: 0;
+  }
+
+  .header .head-right input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .header nav {
+    grid-area: nav;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+    padding: 5px 0;
     overflow: visible !important;
-    justify-content: stretch;
-    gap: 8px;
-    padding: 8px 0;
   }
 
   .header nav a {
-    width: 100%;
     min-width: 0;
-    justify-content: center;
+    width: 100%;
+    padding: 8px 2px;
+    font-size: 11px;
     text-align: center;
-    white-space: nowrap;
-    padding: 9px 4px;
-    font-size: 13px;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 360px) {
+  .header .logo img {
+    width: 88px;
+  }
+
+  .header nav {
+    gap: 4px;
+  }
+
+  .header nav a {
+    font-size: 10px;
   }
 }
