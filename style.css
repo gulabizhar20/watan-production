@@ -1503,3 +1503,52 @@ textarea:focus-visible,
     line-clamp: 2;
   }
 }
+
+
+/* HERO MOBILE BUTTON VISIBILITY FIX */
+
+@media (max-width: 600px) {
+  .hero {
+    aspect-ratio: auto !important;
+    min-height: 370px !important;
+    height: auto !important;
+    overflow: hidden;
+  }
+
+  .hero-copy {
+    width: 88%;
+    padding: 28px 5% 30px;
+    box-sizing: border-box;
+  }
+
+  .hero-copy h1 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 8px 0;
+  }
+
+  .hero-copy p {
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 8px 0;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-bottom: 8px;
+  }
+
+  .hero-actions > * {
+    min-height: 40px;
+    height: auto;
+    padding: 8px 12px;
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+}
