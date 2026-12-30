@@ -1619,3 +1619,39 @@ textarea:focus-visible,
   }
 
 }
+
+
+/* =========================================
+   WATAN HERO - SPACING AND IMAGE BRIGHTNESS
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+  .hero {
+    margin-top: 8px !important;
+    height: 420px !important;
+    min-height: 420px !important;
+    aspect-ratio: auto !important;
+  }
+
+  .hero-bg {
+    background-position: top center !important;
+    background-size: 100% auto !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .hero-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(8,8,9,0.12) 0%,
+      rgba(8,8,9,0.22) 45%,
+      rgba(8,8,9,0.68) 100%
+    ) !important;
+  }
+
+  .hero-copy {
+    padding-bottom: 22px !important;
+  }
+
+}
+
